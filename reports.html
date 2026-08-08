@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Data Export - CampusPulse</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">◆</div>
+                <span class="sidebar-brand">CampusPulse · Reports</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">MAIN NAVIGATION</div>
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                    <span>Export Center</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline" style="width:100%;" onclick="Auth.logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-bar-global">
+                    <input type="text" placeholder="Search report parameters...">
+                </div>
+                <div class="top-navbar-actions">
+                    <button class="action-icon-btn theme-toggle-btn" onclick="ThemeManager.toggleTheme()"></button>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Institutional Reports & Data Export</h1>
+                        <p>Generate, print, or export student activity records and database dumps.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card hover-lift">
+                        <div class="card-header">
+                            <span class="card-title">Activity Master Dataset (CSV)</span>
+                        </div>
+                        <p class="text-muted" style="margin-bottom:1.25rem;">Download complete spreadsheet containing student names, register numbers, activity categories, points, and approval statuses.</p>
+                        <button id="export-csv-btn" class="btn btn-primary">📥 Export Activities CSV</button>
+                    </div>
+
+                    <div class="card hover-lift">
+                        <div class="card-header">
+                            <span class="card-title">System Data Dump (JSON)</span>
+                        </div>
+                        <p class="text-muted" style="margin-bottom:1.25rem;">Download raw JSON dataset dump containing users, departments, and activities for offline backup or migration.</p>
+                        <button id="export-json-btn" class="btn btn-accent">💾 Download Database JSON</button>
+                    </div>
+
+                    <div class="card hover-lift">
+                        <div class="card-header">
+                            <span class="card-title">Backup & Restore</span>
+                        </div>
+                        <p class="text-muted" style="margin-bottom:1rem;">Create a full platform backup (all stores) or restore the database from a previously downloaded backup file.</p>
+                        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                            <button id="backup-btn" class="btn btn-primary">⬇️ Download Full Backup</button>
+                            <label class="btn btn-ghost" style="cursor:pointer;">
+                                ⬆️ Restore From Backup
+                                <input type="file" id="restore-file-input" accept=".json" style="display:none;">
+                            </label>
+                        </div>
+                        <div id="restore-status" style="margin-top:0.75rem; font-size:0.85rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/reports.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/chat-assistant.js"></script>
+</body>
+</html>

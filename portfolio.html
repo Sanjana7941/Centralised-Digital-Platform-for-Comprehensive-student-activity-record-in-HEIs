@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Activity Portfolio - CampusPulse</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        @media print {
+            .no-print, .top-navbar, .demo-role-bar { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-navbar no-print">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <a href="student.html" class="btn btn-sm btn-outline">← Back to Dashboard</a>
+            <span class="sidebar-brand">CampusPulse · Portfolio</span>
+        </div>
+        <div class="top-navbar-actions">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Download PDF</button>
+            <button class="action-icon-btn theme-toggle-btn" onclick="ThemeManager.toggleTheme()"></button>
+        </div>
+    </header>
+
+    <main style="max-width:900px; margin:2rem auto; padding:0 1rem;">
+        <div class="card glass-panel" style="padding:2.5rem;">
+            <!-- Header profile -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--border-color); padding-bottom:1.5rem; margin-bottom:1.5rem;" class="portfolio-header">
+                <div>
+                    <h1 style="font-size:2rem;" class="pf-name">Aarav Sharma</h1>
+                    <div style="font-size:0.95rem; color:var(--primary); font-weight:600; margin-top:0.25rem;" class="pf-dept">Computer Science and Engineering</div>
+                    <div style="font-size:0.85rem;" class="text-muted">Register No: <span class="pf-regno">312321104001</span> • Email: <span class="pf-email">aarav.sharma@campuspulse.edu</span></div>
+                </div>
+                <div style="text-align:right;">
+                    <div class="badge badge-success" style="font-size:0.9rem; padding:0.4rem 0.8rem; margin-bottom:0.4rem;">Institutional Verified</div>
+                    <div style="font-size:1.2rem; font-weight:800;" class="pf-xp text-primary">0 XP</div>
+                    <div style="font-size:0.85rem;" class="text-primary" id="pf-level">Level 1 · Rookie</div>
+                    <div style="font-size:0.85rem;" class="text-muted">CGPA: <strong class="pf-cgpa">8.92</strong></div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div style="margin-bottom:1.5rem;">
+                <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Core Competencies & Skills</h3>
+                <div id="pf-skills-container" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div style="margin-bottom:1.5rem;">
+                <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Institutional Achievement Badges</h3>
+                <div id="pf-badges-container" style="display:flex; gap:0.6rem; flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- Verified Activities Timeline -->
+            <div>
+                <h3 style="font-size:1.1rem; margin-bottom:1rem;">Verified Activity Record & Achievements</h3>
+                <div id="pf-activities-timeline">
+                    <!-- Dynamic timeline -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/portfolio.js"></script>
+    <script src="assets/js/chat-assistant.js"></script>
+</body>
+</html>

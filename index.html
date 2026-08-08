@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPulse - Student Achievement Platform</title>
+    <meta name="description" content="Digital platform for Higher Educational Institutions to maintain student academic and co-curricular achievement records.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Quick Demo Access Bar -->
+    <div class="demo-role-bar">
+        <div><strong>⚡ Quick Demo Role Switcher:</strong> Click any role to instant login & explore portal:</div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="role-chip-btn" data-role="Student">Student Portal</button>
+            <button class="role-chip-btn" data-role="Faculty">Faculty Hub</button>
+            <button class="role-chip-btn" data-role="HOD">HOD Dashboard</button>
+            <button class="role-chip-btn" data-role="Placement Officer">Placement Officer</button>
+            <button class="role-chip-btn" data-role="Administrator">Admin</button>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="glass-nav top-navbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="sidebar-logo">◆</div>
+            <span class="sidebar-brand text-gradient" data-i18n="appName">CampusPulse</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:1rem;">
+            <!-- Language Selector -->
+            <select id="lang-selector" class="form-control" style="width:auto; padding:0.4rem 0.6rem; font-size:0.85rem;" onchange="LanguageManager.setLang(this.value)">
+                <option value="en">English</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select>
+
+            <button class="action-icon-btn theme-toggle-btn" onclick="ThemeManager.toggleTheme()"></button>
+            <a href="login.html" class="btn btn-primary" data-i18n="login">Login Portal</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header style="padding: 5rem 2rem; text-align: center; max-width: 1100px; margin: 0 auto;" class="animate-fade-in">
+        <span class="badge badge-info" style="margin-bottom: 1rem; font-size: 0.85rem;">Smart India Hackathon Ready • CampusPulse SaaS Platform</span>
+        <h1 class="hero-title" style="font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem;">
+            Every Achievement Counts. <span class="text-gradient">Track Them All in One Pulse.</span>
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 2.5rem auto;">
+            CampusPulse helps students, faculty, and placement teams capture, verify, and showcase every co-curricular win — from first hackathon to final offer letter.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="login.html" class="btn btn-primary btn-lg">Get Started Now</a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+        </div>
+    </header>
+
+    <!-- Statistics Counter -->
+    <section style="background: var(--bg-card-solid); border-y: 1px solid var(--border-color); padding: 3rem 2rem; margin-bottom: 4rem;">
+        <div style="max-width: 1200px; margin: 0 auto;" class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Registered Students</h3>
+                    <div class="stat-value text-primary">500+</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Verified Activities</h3>
+                    <div class="stat-value text-success">1,000+</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Partner Departments</h3>
+                    <div class="stat-value text-warning">15</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Placement Rate</h3>
+                    <div class="stat-value text-primary">94.8%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="max-width: 1200px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">CampusPulse Features</h2>
+            <p class="text-muted">Designed for Students, Faculty, HODs, Placement Officers, and Administrators</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+            <div class="card hover-lift">
+                <div class="stat-icon" style="margin-bottom: 1rem;">🏆</div>
+                <h3 style="margin-bottom: 0.5rem;">XP, Levels & Badges</h3>
+                <p class="text-muted">Automated XP scoring, level progression, and achievement badges keep students engaged from first activity to graduation.</p>
+            </div>
+
+            <div class="card hover-lift">
+                <div class="stat-icon" style="margin-bottom: 1rem;">🎭</div>
+                <h3 style="margin-bottom: 0.5rem;">Clubs, Events & Announcements</h3>
+                <p class="text-muted">Discover clubs, register for campus events, and follow announcements — all in one place.</p>
+            </div>
+
+            <div class="card hover-lift">
+                <div class="stat-icon" style="margin-bottom: 1rem;">💼</div>
+                <h3 style="margin-bottom: 0.5rem;">Placement Pipeline</h3>
+                <p class="text-muted">Apply to job postings, track application stages from shortlist to offer, and let your verified activity record speak for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-card-solid); border-top: 1px solid var(--border-color); padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <p>© 2026 CampusPulse Student Achievement Platform. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Offline Capable • IndexedDB & LocalStorage • Vanilla JS Architecture</p>
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

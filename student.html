@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - CampusPulse</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">◆</div>
+                <span class="sidebar-brand">CampusPulse · Student</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">MAIN NAVIGATION</div>
+                <a href="student.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span>My Dashboard</span>
+                </a>
+                <a href="portfolio.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                    <span>Digital Portfolio</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline" style="width:100%;" onclick="Auth.logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-bar-global">
+                    <input type="text" id="global-search-input" placeholder="Search activities, certificates...">
+                </div>
+                <div class="top-navbar-actions">
+                    <div class="notification-wrapper">
+                        <button class="action-icon-btn" id="notification-bell" onclick="NotificationCenter.toggleDropdown(event)" title="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="notification-badge" id="notification-count" style="display:none;">0</span>
+                        </button>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="notification-dropdown-header">
+                                <span>Notifications</span>
+                                <div style="display:flex; gap:0.4rem;">
+                                    <button class="btn btn-sm btn-outline" onclick="NotificationCenter.markAllRead()">Mark all read</button>
+                                    <button class="btn btn-sm btn-danger" onclick="NotificationCenter.clearAll()">Clear</button>
+                                </div>
+                            </div>
+                            <div class="notification-list" id="notification-list"></div>
+                        </div>
+                    </div>
+                    <button class="action-icon-btn theme-toggle-btn" onclick="ThemeManager.toggleTheme()"></button>
+                    <div class="user-profile-menu">
+                        <div class="avatar" id="student-avatar">AS</div>
+                        <div>
+                            <div style="font-weight:700; font-size:0.85rem;" class="student-name">Aarav Sharma</div>
+                            <div style="font-size:0.7rem;" class="text-muted student-regno">312321104001</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <!-- Demo role bar -->
+                <div class="demo-role-bar" style="border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                    <div><strong>Role Switcher:</strong> Currently viewing as Student.</div>
+                    <div style="display:flex; gap:0.4rem;">
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('Faculty')">Switch to Faculty</button>
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('HOD')">Switch to HOD</button>
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('Placement Officer')">Switch to Placement</button>
+                    </div>
+                </div>
+
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Student Activity Portal</h1>
+                        <p>Track your academic achievements, co-curricular records, and XP points.</p>
+                    </div>
+                    <button id="add-activity-btn" class="btn btn-primary">+ Add New Activity</button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Submissions</h3>
+                            <div class="stat-value" id="metric-total-activities">0</div>
+                        </div>
+                        <div class="stat-icon">📄</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Verified Activities</h3>
+                            <div class="stat-value text-success" id="metric-approved-activities">0</div>
+                        </div>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Pending Approvals</h3>
+                            <div class="stat-value text-warning" id="metric-pending-activities">0</div>
+                        </div>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Activity XP Points</h3>
+                            <div class="stat-value text-primary" id="metric-total-xp">0 XP</div>
+                        </div>
+                        <div class="stat-icon">⚡</div>
+                    </div>
+                </div>
+
+                <!-- Student Profile & Badges -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">Student Profile, Level & Badges</span>
+                        <span class="badge badge-success">Active Enrollment</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.25rem; align-items:center;">
+                        <div style="display:flex; gap:1.25rem; align-items:center;">
+                            <div class="level-ring" id="student-level-ring" style="--pct:0%;">
+                                <div class="level-ring-inner">
+                                    <strong style="font-size:1.15rem;">1</strong>
+                                    <span style="font-size:0.6rem;" class="text-muted">LVL</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-size:1.1rem; font-weight:700;" class="student-name">Aarav Sharma</div>
+                                <div class="text-muted" style="font-size:0.85rem;"><span class="student-dept">Computer Science and Engineering</span> • CGPA: <strong class="student-cgpa text-primary">8.92</strong></div>
+                                <div style="font-size:0.8rem;" class="text-primary" id="student-level-label">Rookie · Level 1</div>
+                                <div style="width:180px; height:6px; background:var(--border-color); border-radius:3px; margin-top:0.4rem; overflow:hidden;">
+                                    <div id="student-xp-bar" style="height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:3px; transition:width 0.5s;"></div>
+                                </div>
+                                <div class="text-muted" id="student-xp-note" style="font-size:0.7rem; margin-top:0.25rem;">0 XP</div>
+                            </div>
+                        </div>
+                        <div id="student-badges-container" style="display:flex; gap:0.5rem; flex-wrap:wrap; max-width:60%;"></div>
+                    </div>
+                </div>
+
+                <!-- Campus Leaderboard -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">🏆 Campus Leaderboard</span>
+                        <a href="portfolio.html" class="badge badge-info" style="text-decoration:none;">My Portfolio</a>
+                    </div>
+                    <div id="student-leaderboard-container"></div>
+                </div>
+
+                <!-- Job Openings -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">💼 Job Openings</span>
+                        <span class="badge badge-info">Placement Cell</span>
+                    </div>
+                    <div id="student-jobs-container"></div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">Recent Activity Feed</span>
+                        <span class="badge badge-info">Campus-wide</span>
+                    </div>
+                    <div id="student-feed-container"></div>
+                </div>
+
+                <!-- Activities Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">My Activity Submissions</span>
+                        <span class="badge badge-info" id="student-filter-count"></span>
+                    </div>
+                    <div class="filter-bar" style="margin-bottom:1rem;">
+                        <input type="text" id="student-search-input" class="form-control search-field" placeholder="Search by title, organizer...">
+                        <select id="student-filter-category" class="form-control">
+                            <option value="">All Categories</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Research Paper">Research Paper</option>
+                            <option value="Patent">Patent</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="NSS">NSS</option>
+                            <option value="NCC">NCC</option>
+                            <option value="MOOC">MOOC / Certification</option>
+                        </select>
+                        <select id="student-filter-status" class="form-control">
+                            <option value="">All Status</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Activity Title</th>
+                                    <th>Category</th>
+                                    <th>Level</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>XP Points</th>
+                                    <th>Certificate</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-activities-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Activity -->
+    <div class="modal-overlay" id="activity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin:0;">Add / Edit Activity Record</h3>
+                <button class="modal-close" id="activity-modal-close">&times;</button>
+            </div>
+            <form id="activity-form">
+                <input type="hidden" id="activity-id">
+                <div class="form-group">
+                    <label class="form-label">Activity Title</label>
+                    <input type="text" id="activity-title" class="form-control" placeholder="e.g. Smart India Hackathon 2026 Winner" required>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="activity-category" class="form-control" required>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Research Paper">Research Paper</option>
+                            <option value="Patent">Patent</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="NSS">NSS</option>
+                            <option value="NCC">NCC</option>
+                            <option value="MOOC">MOOC / Certification</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Level</label>
+                        <select id="activity-level" class="form-control" required>
+                            <option value="College">College</option>
+                            <option value="District">District</option>
+                            <option value="State">State</option>
+                            <option value="National">National</option>
+                            <option value="International">International</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Event Date</label>
+                        <input type="date" id="activity-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Organizer</label>
+                        <input type="text" id="activity-organizer" class="form-control" placeholder="e.g. IEEE / IIT Madras" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description / Achievements</label>
+                    <textarea id="activity-description" class="form-control" rows="3" placeholder="Briefly describe your role and outcome..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Certificate Upload (Image, max 500KB)</label>
+                    <input type="file" id="activity-certificate" class="form-control" accept="image/*" onchange="StudentModule.previewCertificate(event)">
+                    <div id="certificate-preview-container"></div>
+                    <input type="hidden" id="activity-certificate-data">
+                    <input type="hidden" id="activity-certificate-name">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit for Verification</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/audit.js"></script>
+    <script src="assets/js/feed.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/notification-center.js"></script>
+    <script src="assets/js/student.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/chat-assistant.js"></script>
+</body>
+</html>

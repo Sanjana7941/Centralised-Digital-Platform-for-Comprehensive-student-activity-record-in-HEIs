@@ -1,0 +1,20 @@
+{
+  "name": "campuspulse",
+  "version": "1.0.0",
+  "description": "CampusPulse — HEI student activity & placement platform (vanilla HTML/CSS/JS, no build step)",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 8080",
+    "serve:start": "start http://localhost:8080 && python -m http.server 8080"
+  },
+  "keywords": [
+    "campus",
+    "students",
+    "activities",
+    "placement",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true
+}

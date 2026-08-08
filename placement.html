@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Officer Hub - CampusPulse</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">◆</div>
+                <span class="sidebar-brand">CampusPulse · Placement</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">MAIN NAVIGATION</div>
+                <a href="placement.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Placement Candidates</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                    <span>Talent Pool Export</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline" style="width:100%;" onclick="Auth.logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="search-bar-global">
+                    <input type="text" placeholder="Search candidate by skill or name...">
+                </div>
+                <div class="top-navbar-actions">
+                    <div class="notification-wrapper">
+                        <button class="action-icon-btn" id="notification-bell" onclick="NotificationCenter.toggleDropdown(event)" title="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="notification-badge" id="notification-count" style="display:none;">0</span>
+                        </button>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="notification-dropdown-header">
+                                <span>Notifications</span>
+                                <div style="display:flex; gap:0.4rem;">
+                                    <button class="btn btn-sm btn-outline" onclick="NotificationCenter.markAllRead()">Mark all read</button>
+                                    <button class="btn btn-sm btn-danger" onclick="NotificationCenter.clearAll()">Clear</button>
+                                </div>
+                            </div>
+                            <div class="notification-list" id="notification-list"></div>
+                        </div>
+                    </div>
+                    <button class="action-icon-btn theme-toggle-btn" onclick="ThemeManager.toggleTheme()"></button>
+                    <div class="user-profile-menu">
+                        <div class="avatar">VM</div>
+                        <div>
+                            <div style="font-weight:700; font-size:0.85rem;">Vikram Malhotra</div>
+                            <div style="font-size:0.7rem;" class="text-muted">Chief Placement Officer</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <!-- Demo role bar -->
+                <div class="demo-role-bar" style="border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                    <div><strong>Role Switcher:</strong> Currently viewing as Placement Officer.</div>
+                    <div style="display:flex; gap:0.4rem;">
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('Student')">Switch to Student</button>
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('Faculty')">Switch to Faculty</button>
+                        <button class="role-chip-btn" onclick="Auth.quickSwitchRole('Administrator')">Switch to Admin</button>
+                    </div>
+                </div>
+
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Placement Readiness & Talent Skill Matrix</h1>
+                        <p>Evaluate candidates based on verified activity portfolios, CGPA, and placement readiness score.</p>
+                    </div>
+                    <button class="btn btn-accent" onclick="PlacementModule.exportTalentPoolCSV()">📥 Export Talent Pool CSV</button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Candidates</h3>
+                            <div class="stat-value" id="plc-total-candidates">0</div>
+                        </div>
+                        <div class="stat-icon">🎓</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Placement Ready (75+)</h3>
+                            <div class="stat-value text-success" id="plc-ready-candidates">0</div>
+                        </div>
+                        <div class="stat-icon">🌟</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Open Job Postings</h3>
+                            <div class="stat-value text-primary" id="plc-open-jobs">0</div>
+                        </div>
+                        <div class="stat-icon">💼</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Applications</h3>
+                            <div class="stat-value text-success" id="plc-total-applications">0</div>
+                        </div>
+                        <div class="stat-icon">📩</div>
+                    </div>
+                </div>
+
+                <!-- Filter Controls Bar -->
+                <div class="card" style="margin-bottom: 1.5rem; padding: 1rem;">
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+                        <div style="flex:1; min-width:200px;">
+                            <input type="text" id="plc-search-input" class="form-control" placeholder="Search by student name or register no...">
+                        </div>
+                        <div>
+                            <select id="plc-min-cgpa" class="form-control">
+                                <option value="0">Min CGPA: All</option>
+                                <option value="7.5">Min CGPA: 7.5+</option>
+                                <option value="8.0">Min CGPA: 8.0+</option>
+                                <option value="8.5">Min CGPA: 8.5+</option>
+                                <option value="9.0">Min CGPA: 9.0+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate Database Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Eligible Student Candidates</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Details</th>
+                                    <th>Department</th>
+                                    <th>CGPA</th>
+                                    <th>Top Skills</th>
+                                    <th>Placement Score</th>
+                                    <th>Profiles</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="placement-candidates-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Job Postings -->
+                <div class="card" style="margin-top:1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">Job Postings</span>
+                        <button class="btn btn-primary btn-sm" onclick="PlacementModule.openJobModal()">＋ Add Job</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Company</th>
+                                    <th>Location</th>
+                                    <th>Package (CTC)</th>
+                                    <th>Openings</th>
+                                    <th>Deadline</th>
+                                    <th>Applicants</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="placement-jobs-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Applications Pipeline -->
+                <div class="card" style="margin-top:1.5rem;">
+                    <div class="card-header">
+                        <span class="card-title">Applications Pipeline</span>
+                        <span class="badge badge-info" id="plc-pipeline-count">0 Applications</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Job / Company</th>
+                                    <th>Applied On</th>
+                                    <th>Current Stage</th>
+                                    <th>Advance Stage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="placement-applications-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add / Edit Job Modal -->
+    <div id="placement-job-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width:520px;">
+            <div class="modal-header">
+                <h3 id="placement-job-modal-title">Add Job Posting</h3>
+                <button class="modal-close" onclick="PlacementModule.closeJobModal()">×</button>
+            </div>
+            <input type="hidden" id="plc-job-id">
+            <div>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="plc-job-title" class="form-control" placeholder="e.g. Software Engineer Trainee">
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" id="plc-job-company" class="form-control" placeholder="e.g. TechCorp">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="plc-job-location" class="form-control" placeholder="e.g. Pune">
+                </div>
+                <div class="form-group">
+                    <label>Package (CTC in LPA)</label>
+                    <input type="number" step="0.1" min="0" id="plc-job-ctc" class="form-control" placeholder="e.g. 6.5">
+                </div>
+                <div class="form-group">
+                    <label>Number of Openings</label>
+                    <input type="number" min="1" id="plc-job-openings" class="form-control" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Skills Required (comma separated)</label>
+                    <input type="text" id="plc-job-skills" class="form-control" placeholder="e.g. JavaScript, React, Python">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="plc-job-description" class="form-control" rows="2" placeholder="Short role description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Application Deadline</label>
+                    <input type="date" id="plc-job-deadline" class="form-control">
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+                <button class="btn btn-ghost" onclick="PlacementModule.closeJobModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="PlacementModule.saveJob()">Save Job</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/audit.js"></script>
+    <script src="assets/js/feed.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/notification-center.js"></script>
+    <script src="assets/js/placement.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/chat-assistant.js"></script>
+</body>
+</html>
