@@ -127,31 +127,22 @@ Manage:
 ### For Students
 
 🎓 One place for every achievement
-
 📜 Verified digital records
-
 💼 Professional digital portfolio
-
 📈 Better visibility of skills
 
 ### For Faculty
 
 ✅ Faster verification
-
 📊 Better student monitoring
-
 📂 Centralized records
-
 ⏱️ Reduced manual work
 
 ### For Institutions
 
 🏛️ Centralized student data
-
 📈 Real-time insights
-
 📑 Faster reporting
-
 🎯 Better student engagement tracking
 
 ---
@@ -177,4 +168,14 @@ Manage:
 ```
 
 ---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## 👨‍💻 Author
+
+Sanjana Sri Y
 
