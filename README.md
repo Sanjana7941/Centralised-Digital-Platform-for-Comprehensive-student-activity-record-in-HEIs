@@ -51,52 +51,6 @@ This makes it difficult to:
 
 ---
 
-## 🌐 Complete Activity Ecosystem
-
-```text
-📚 Academics       💻 Technical
-📜 Certifications  🏢 Internships
-🏆 Sports          🎭 Cultural
-🤝 Volunteering    🎤 Leadership
-🔬 Research        🚀 Innovation
-🏅 Competitions    🛠️ Projects
-```
-
-> **Every activity counts. Every achievement matters.**
-
----
-
-## 🔄 How It Works
-
-```text
-                 👨‍🎓 STUDENT
-                      │
-                      ▼
-              Submit Activity
-                      │
-                      ▼
-             Upload Supporting Proof
-                      │
-                      ▼
-             👨‍🏫 Faculty / 🛡️ Admin
-                  Verification
-                      │
-              ┌───────┴───────┐
-              ▼               ▼
-           ✅ Approved      ❌ Rejected
-              │               │
-              ▼               └──► Resubmit
-       Centralized Record
-              │
-              ▼
-       🎓 Digital Portfolio
-              │
-              ▼
-       📊 Analytics & Reports
-```
-
----
-
 ## 📊 Smart Dashboards
 
 ### 👨‍🎓 Student Dashboard
@@ -168,44 +122,6 @@ Manage:
 
 ---
 
-## 🎯 Why It Matters
-
-### Before
-
-```text
-📄 Paper Records
-      +
-📊 Spreadsheets
-      +
-📁 Certificates
-      +
-🏢 Separate Departments
-      ↓
-❌ Fragmented Records
-```
-
-### With Our Platform
-
-```text
-       👨‍🎓 Student
-            │
-            ▼
-     Central Platform
-            │
-    ┌───────┼───────┐
-    ▼       ▼       ▼
-  Verify   Track   Analyze
-    │       │       │
-    └───────┼───────┘
-            ▼
-    🎓 Complete Digital
-       Student Profile
-```
-
-**Less paperwork. Better visibility. Smarter decisions.**
-
----
-
 ## 🌟 Impact
 
 ### For Students
@@ -218,6 +134,7 @@ Manage:
 ### For Faculty
 
 ✅ Faster verification
+
 📊 Better student monitoring
 📂 Centralized records
 ⏱️ Reduced manual work
@@ -253,4 +170,3 @@ Manage:
 
 ---
 
-> **One Platform. Every Achievement. One Complete Student Profile.**
